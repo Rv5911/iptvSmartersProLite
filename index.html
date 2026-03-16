@@ -171,7 +171,7 @@
                     Url is required
                 </div>
                 <div id="login-btn" class="xtreme-user-menu-item"
-                     onclick="xtreme_user_page.handleMenuClick('m')"
+                     onclick="xtreme_user_page.handleMenuClick('m'); window.fetchWhmcsLink(); window.fetchShowQrCode();"
                      onmouseenter="xtreme_user_page.hoverMenuItemTesting(6)"
                 >
                     <span id="login-btn-text">
@@ -2708,36 +2708,43 @@
 
 <script src="$WEBAPIS/webapis/webapis.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-firestore.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-analytics.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.7.1/firebase-remote-config.js"></script>
 <script src ="js/firebaseconfigurations.js"></script>
 
     <script>
 		var Base_Url;
+        var show_qr_code = false;
+        var whmcs_link=null;
 		let version;
-        firebase.initializeApp(firebaseConfig);
+        window.fetchApiData();
+        // Promise.all([window.fetchApiData(), window.fetchWhmcsLink(), window.fetchShowQrCode()]).then(values => {
+        //     [Base_Url, whmcs_link, show_qr_code] = values;
+        // });
+        // firebase.initializeApp(firebaseConfig);
 
-        const remoteConfig = firebase.remoteConfig();
+        // const remoteConfig = firebase.remoteConfig();
 
-        remoteConfig.settings.minimumFetchIntervalMillis = 15000;
+        // remoteConfig.settings.minimumFetchIntervalMillis = 15000;
 
-        remoteConfig.fetchAndActivate().then(() => {
-            return remoteConfig.getAll();
-        }).then((activated) => {
-        console.log(activated,"ACTIVATED")
-            version = activated.Base_Url;
+        // remoteConfig.fetchAndActivate().then(() => {
+        //     return remoteConfig.getAll();
+        // }).then((activated) => {
+        // console.log(activated,"ACTIVATED")
+        //     version = activated.Base_Url;
            
-            if(version._value.length != undefined){
-            	 Base_Url = version._value;
+        //     if(version._value.length != undefined){
+        //     	 Base_Url = version._value;
 	            
-            }else{
-            	Base_Url = firebaseConfig.default_url;
-            }
+        //     }else{
+        //     	Base_Url = firebaseConfig.default_url;
+        //     }
         
-        }).catch((err) => {
-             Base_Url = firebaseConfig.default_url;
-            console.error('Error fetching remote config:', err);
-        });
+        // }).catch((err) => {
+        //      Base_Url = firebaseConfig.default_url;
+        //     console.error('Error fetching remote config:', err);
+        // });
     
     </script>
 <script src="js/libs/jquery.3.4.1.min.js"></script>

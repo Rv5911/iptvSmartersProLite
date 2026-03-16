@@ -4,13 +4,13 @@
 <SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha512"></SignatureMethod>
 <Reference URI="author-signature.xml">
 <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"></DigestMethod>
-<DigestValue>Pd9QUg7C2jxb1M5zNiXT+qIi5CuH2LZCTOAxV2CaG+mwPlyDphQEb3qmq66JPCg3bSxXPEI+eb5V
-xmgvZHJegQ==</DigestValue>
+<DigestValue>0jAR/765+KHqzGzXeJUfND9dIZRz9EmpFyypCRww30koGMuFyqZxGmdivuvgtU8bDRSN7rBtOOxy
+x7sGJxaRZA==</DigestValue>
 </Reference>
 <Reference URI="config.xml">
 <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"></DigestMethod>
-<DigestValue>VdByh9OdhRDcjdkB2IE17sYDEJIsoFb9NJCqDqVnPjUumc3chbPK2d3dN2uA2KDXKCjAJp526Q31
-RodpIZkgrw==</DigestValue>
+<DigestValue>qhB6QTxrfSUEhav/G1X6WpFm/baUWs8FzqPF4no7lI/bQggPJO6p1C9eaMQtAU40yVmPgzk6eliV
+zK5EGRJnjA==</DigestValue>
 </Reference>
 <Reference URI="ic_launcher.png">
 <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha512"></DigestMethod>
@@ -27,11 +27,11 @@ GyvKX9Snig==</DigestValue>
 </Reference>
 </SignedInfo>
 <SignatureValue>
-HNA3P5o/V6aSWlcPWF7/teAUmIYKWLJ9gWNrVQWubUfy1I4H066XNj2PxdzgmzEcLznJDH7DfIeG
-IClH7GSo0H9l7C3ExcSfQRBIYnACQAjULQbVe8WzTWeSGomtzdejZb1A2Sv24V2s2UN5s6/elZG6
-WLyld2Z034cRmmmUhUIAglGHVu2eIxEtjB6NXdtaIGcy7LpfJ1e9ReNnDgeOvcKMX/TwonMAxGJA
-+aPK5rQum90XDZhsS8HCwnWSTgOjZKBkV/iEgT+Yb0AWeBEZbqLmzRH1QUCPa+tZ0qoaCnHOdN5K
-Pyb9FoBhDYX29XkK2QB1NJrqD3iU4SrUU9pGmw==
+JV6AyiCX3pcfafeNbzjxPYhrPLF/GuNkdhXYqArH0rSrtZYakts98cjQzulFgepvU+unIeqZY6mI
+H7MAocSc0r9H0UIK5zaYJ3npi5iHxAMBXwVT8Jg8t392PYljTvQtC2Ae0kwyp5uk+tUI4DICdUmA
+BOgMCZWZ1vfJ8+pk25Kye16KZi4iuuFvqTSqQ2WJ7roxqp93C+deU5TirotYC8b1IoAvBX6/muW9
+nKoYnxilltEp3XRcfVe4Ro7GgTTds7jO3CTD5/DSApOi959ZLn2qpO20ht+47xToSkkMpWOrfVUc
+dWiYc4Dy2n085SRo8PckzYz6igx0B8OHkDNe7g==
 </SignatureValue>
 <KeyInfo>
 <X509Data>

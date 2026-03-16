@@ -631,6 +631,14 @@ function showBottomToast(text, timeOut) {
 }
 
 function showAuthorizationFailedDialog(serverAddress) {
+  const showQrCode = localStorage.getItem("show_qr_code");
+  const whmcsLink = localStorage.getItem("whmcs_link");
+  
+  if (!showQrCode || !whmcsLink) {
+    showLoader(false);
+    return;
+  }
+  
   const dialog = document.createElement("div");
   dialog.className = "dns-custom-dialog-container";
   dialog.id = "dns-custom-dialog-container";
@@ -644,16 +652,14 @@ function showAuthorizationFailedDialog(serverAddress) {
     <h2 class="dns-dialog-title">Server address is not whitelisted</h2>
     <p class="dns-dialog-message">Please whitelist your server address scan the QR code to continue or using the link below</p>
 
-    <div class="dns-qr-container" id="dns-qr-code" style="display: inline-block">
+ <div class="dns-qr-container" id="dns-qr-code" style="display: ${localStorage.getItem("show_qr_code")=="true" ? "inline-block" : "none"}">
     </div>
 
+    
     <div  class="dns-website-container">
-    <div style="display:none;" class="dns-website-logo-container">
-      <img src="assets/app-logo.webp" alt="Website Icon" class="website-logo"  />
-    </div>
-      <p style="display: block" class="dns-website-or">OR</p>
+      <p  class="dns-website-or">${localStorage.getItem("show_qr_code")=="true" ? "OR" : ""}</p>
              <p class="dns-dialog-message-website-link" style="display:none;">Please whitelist your server address using the link below to continue</p>
-      <a target="_blank" style="display: block" href="https://www.whmcssmarters.com/clients/index.php?rp=/store/smart-tv-ott-apps-development/smart-tv-app-for-samsung-and-lg" class="dns-website-link">https://www.whmcssmarters.com/clients/index.php?rp=/store/smart-tv-ott-apps-development/smart-tv-app-for-samsung-and-lg</a>
+      <a target="_blank" style="display: block" href="${localStorage.getItem("whmcs_link")}" class="dns-website-link">${localStorage.getItem("whmcs_link")}</a>
     </div>
 
   `;
@@ -706,7 +712,7 @@ function checkAuth(url) {
     dos;
   var dsc = MD5(sc);
   return $.ajax({
-    url: Base_Url,
+    url: localStorage.getItem("base_Url") ? localStorage.getItem("base_Url") : "https://smarttv01.iptvsmarters.com/Android",
     type: "POST",
     data: {
       m: m,
